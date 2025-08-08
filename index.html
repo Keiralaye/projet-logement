@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gui Immobilier - Votre logement en Guinée</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <header class="bg-primary text-white py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="#accueil" class="d-flex align-items-center text-decoration-none">
+                <img src="assets/img/logo-gui-immobilier.jpg" alt="Logo Gui immobilier" class="logo-site me-3" style="height: 50px; border-radius: 50%;" />
+                <h1 class="h3 mb-0 text-white">Gui Immobilier</h1>
+            </a>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-white" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#annonces">Annonces</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#map-section">Carte</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#profil-utilisateur">Mon Profil</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="accueil" class="py-5 bg-light">
+            <div class="container text-center">
+                <h2 class="mb-4">Trouvez le logement de vos rêves en Guinée</h2>
+                <form id="search-form" class="row g-3 justify-content-center">
+                    <div class="col-md-5">
+                        <input type="text" id="search-city-district" name="query" class="form-control form-control-lg" placeholder="Ville, quartier, secteur...">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="search-type" name="type" class="form-select form-select-lg">
+                            <option value="">Type de logement</option>
+                            <option value="location">Location</option>
+                            <option value="colocation">Colocation</option>
+                            <option value="vente">Vente</option>
+                        </select>
+                    </div>
+                    <div class="col-12 text-start mt-3">
+                        <h5 class="mb-2">Critères de vie :</h5>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="filter-transport" value="transport">
+                            <label class="form-check-label" for="filter-transport"><i class="bi bi-bus me-1"></i>Proche transports</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="filter-ecoles" value="ecoles">
+                            <label class="form-check-label" for="filter-ecoles"><i class="bi bi-mortarboard me-1"></i>Proche écoles</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="filter-parcs" value="parcs">
+                            <label class="form-check-label" for="filter-parcs"><i class="bi bi-tree me-1"></i>Proche parcs</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="filter-anime" value="anime">
+                            <label class="form-check-label" for="filter-anime"><i class="bi bi-emoji-sunglasses me-1"></i>Quartier animé</label>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-search me-2"></i>Rechercher</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="annonces" class="py-5">
+            <div class="container">
+                <h2 class="mb-4 text-center">Nos Annonces Récentes</h2>
+                <div class="d-flex justify-content-end mb-4">
+                    <label for="tri-select" class="me-2 col-form-label">Trier par :</label>
+                    <select id="tri-select" class="form-select w-auto">
+                        <option value="recent">Les plus récentes</option>
+                        <option value="prix-croissant">Prix croissant</option>
+                        <option value="prix-decroissant">Prix décroissant</option>
+                        <option value="quartier">Quartier</option>
+                    </select>
+                </div>
+
+                <div id="annonces-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    </div>
+            </div>
+        </section>
+
+        <section id="profil-utilisateur" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="mb-4 text-center">Mon Profil Colocation (Détails de vie)</h2>
+                <p class="text-center mb-4">Mettez à jour vos habitudes et préférences pour trouver le colocataire idéal.</p>
+                <form id="coloc-profile-form">
+                    <div class="mb-3">
+                        <label for="habitudes-sommeil" class="form-label">Habitudes de sommeil :</label>
+                        <select class="form-select" id="habitudes-sommeil" name="habitudesSommeil">
+                            <option value="">Choisissez...</option>
+                            <option value="matinal">Matinal(e)</option>
+                            <option value="nocturne">Nocturne</option>
+                            <option value="variable">Variable</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cuisiner" class="form-label">Est-ce que vous aimez cuisiner ?</label>
+                        <select class="form-select" id="cuisiner" name="cuisiner">
+                            <option value="">Choisissez...</option>
+                            <option value="oui">Oui, souvent</option>
+                            <option value="occasionnellement">Occasionnellement</option>
+                            <option value="non">Non, pas vraiment</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="proprete" class="form-label">Niveau de propreté :</label>
+                        <select class="form-select" id="proprete" name="proprete">
+                            <option value="">Choisissez...</option>
+                            <option value="tres-ordonne">Très ordonné(e)</option>
+                            <option value="ordonne">Ordonné(e)</option>
+                            <option value="detendu">Plutôt détendu(e)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="animaux" name="animaux">
+                        <label class="form-check-label" for="animaux">J'ai des animaux de compagnie</label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="fumeur" name="fumeur">
+                        <label class="form-check-label" for="fumeur">Je suis fumeur(se)</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="interets" class="form-label">Vos centres d'intérêt (quelques mots) :</label>
+                        <input type="text" class="form-control" id="interets" name="interets" placeholder="Ex: lecture, sport, musique...">
+                    </div>
+                    <div class="mb-3">
+                        <label for="personnalite" class="form-label">Décrivez votre personnalité en quelques mots :</label>
+                        <textarea class="form-control" id="personnalite" name="personnalite" rows="3" placeholder="Ex: sociable, calme, autonome..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enregistrer mon profil</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="map-section" class="carte py-5">
+            <div class="container">
+                <h2 class="mb-4 text-center">Localisation des logements</h2>
+                <div class="embed-responsive embed-responsive-16by9" style="height: 450px;">
+                    <iframe class="embed-responsive-item w-100 h-100 rounded shadow-sm" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15730.084478345717!2d-13.670359850000001!3d9.53909195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf19e623192f5b61%3A0x6767d268d370146e!2sConakry%2C%20Guin%C3%A9e!5e0!3m2!1sfr!2sgn!4v1719602439169!5m2!1sfr!2sgn" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="services-complementaires" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="mb-4 text-center">Services Complémentaires pour Votre Nouveau Logement</h2>
+                <p class="text-center mb-4">Une fois votre logement trouvé, nous vous aidons à vous installer facilement.</p>
+                <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-truck display-4 text-primary mb-3"></i>
+                                <h5 class="card-title">Aide au Déménagement</h5>
+                                <p class="card-text">Trouvez des professionnels fiables pour votre déménagement.</p>
+                                <a href="#" class="btn btn-outline-primary mt-2">En savoir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                                <h5 class="card-title">Comparateur d'Assurances</h5>
+                                <p class="card-text">Comparez les meilleures offres d'assurance habitation.</p>
+                                <a href="#" class="btn btn-outline-success mt-2">En savoir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-wrench display-4 text-info mb-3"></i>
+                                <h5 class="card-title">Services d'Entretien</h5>
+                                <p class="card-text">Contactez des professionnels pour l'entretien de votre logement.</p>
+                                <a href="#" class="btn btn-outline-info mt-2">En savoir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-5">
+            <div class="container">
+                <h2 class="mb-4 text-center">Nous Contacter</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <form>
+                            <div class="mb-3">
+                                <label for="nom" class="form-label visually-hidden">Nom</label>
+                                <input type="text" id="nom" name="nom" class="form-control" placeholder="Votre Nom Complet" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label visually-hidden">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="Votre Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label visually-hidden">Message</label>
+                                <textarea id="message" name="message" class="form-control" rows="5" placeholder="Votre message..." required></textarea>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-send me-2"></i>Envoyer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">&copy; 2025 Gui Immobilier. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- <script src="js/data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/recherche.js"></script>
+    <script src="js/fiche-logement.js"></script> -->
+
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjGwZFYgHQxXNS5HppMpQ/VLZ6jZWQ=" crossorigin=""></script>
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script> 
+</body>
+</html>
